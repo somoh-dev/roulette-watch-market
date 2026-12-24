@@ -2,7 +2,7 @@ import { observer } from "mobx-react-lite";
 import { useEffect, useRef } from "react";
 import "../wheelStyle.css";
 
-export const WheelView = observer(({ model, presenter, triggerUpdate }) => {
+export const WheelView = observer(({ model, presenter, resultMessage, inputAmount, triggerUpdate }) => {
   const resultTimer = useRef(null);
 
   // Sync input amount with model changes
@@ -46,11 +46,11 @@ export const WheelView = observer(({ model, presenter, triggerUpdate }) => {
 
   return (
     <>
-      {presenter.resultMessage && (
+      {resultMessage && (
         <>
           {/* overlay sits outside wheel container so it can fade independently */}
           <div className="result-overlay">
-            <div className="result-text">{presenter.resultMessage}</div>
+            <div className="result-text">{resultMessage}</div>
           </div>
         </>
       )}
@@ -67,7 +67,7 @@ export const WheelView = observer(({ model, presenter, triggerUpdate }) => {
             type="text"
             inputMode="numeric"
             pattern="[0-9]*"
-            value={presenter.inputAmount}
+            value={inputAmount}
             onKeyDown={e => {
               if (e.ctrlKey || e.metaKey) return;
               const allowed = ["Backspace","Delete","ArrowLeft","ArrowRight","Home","End","Tab","Enter"];

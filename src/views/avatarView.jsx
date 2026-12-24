@@ -1,6 +1,7 @@
+import { observer } from "mobx-react-lite";
 import { useEffect } from "react";
 
-export function AvatarView(props) {
+export const AvatarView = observer(function AvatarView(props) {
     const presenter = props.presenter;
 
     useEffect(() => {
@@ -35,7 +36,7 @@ export function AvatarView(props) {
             </div>
 
             <div
-                className={`balanceAmount ${presenter.animClass}`}
+                className={`balanceAmount ${props.animClass}`}
                 style={{ marginTop: "0.5rem", fontSize: "clamp(1.5rem, 2vw, 2.5rem)" }}
             >
                 {formattedBalance} €
@@ -44,20 +45,20 @@ export function AvatarView(props) {
                     style={{
                         fontSize: "1.1em",
                         color:
-                            presenter.triangle === "triangle-up"
+                            props.triangle === "triangle-up"
                                 ? "#2ecc40"
-                                : presenter.triangle === "triangle-down"
+                                : props.triangle === "triangle-down"
                                     ? "#e74c3c"
                                     : "transparent",
-                        opacity: presenter.triangleVisible ? 1 : 0,
-                        transition: presenter.triangleVisible
+                        opacity: props.triangleVisible ? 1 : 0,
+                        transition: props.triangleVisible
                             ? "opacity 240ms cubic-bezier(.4,1.6,.6,1) 0ms"
                             : "opacity 960ms cubic-bezier(.4,1.6,.6,1) 300ms",
                     }}
                 >
-                    {presenter.triangle === "triangle-up"
+                    {props.triangle === "triangle-up"
                         ? "▲"
-                        : presenter.triangle === "triangle-down"
+                        : props.triangle === "triangle-down"
                             ? "▼"
                             : "▲"}
                 </span>
@@ -98,4 +99,4 @@ export function AvatarView(props) {
     function signOutACB() {
         presenter.onSignOut();
     }
-}
+});

@@ -1,5 +1,5 @@
 import { observer } from "mobx-react-lite";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useCallback } from "react";
 import { WheelView } from "../views/wheelView";
 
 // Presenter logic class (keeps methods grouped and testable)
@@ -74,9 +74,17 @@ export const WheelPresenter = observer(function WheelPresenterRendering(props) {
     // Force update mechanism for non-MobX presenter state changes
     const [, forceUpdate] = useState({});
 
-    function triggerUpdate() {
+    const triggerUpdate = useCallback(() => {
         forceUpdate({});
-    }
+    }, []);
 
-    return <WheelView model={props.model} presenter={presenter} triggerUpdate={triggerUpdate} />;
+    return (
+        <WheelView
+            model={props.model}
+            presenter={presenter}
+            resultMessage={presenter.resultMessage}
+            inputAmount={presenter.inputAmount}
+            triggerUpdate={triggerUpdate}
+        />
+    );
 });

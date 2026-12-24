@@ -1,5 +1,5 @@
 import { observer } from "mobx-react-lite";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useCallback } from "react";
 import { AvatarView } from "../views/avatarView";
 import { signOutUser } from "../fireAuthentication.js"; // Firebase sign-out logic
 import avatarGold from "../assets/avatar_gold.svg";
@@ -210,13 +210,16 @@ export const AvatarPresenter = observer(function AvatarPresenter(props) {
 
     const [, forceUpdate] = useState({});
 
-    function triggerUpdate() {
+    const triggerUpdate = useCallback(() => {
         forceUpdate({});
-    }
+    }, []);
 
     return (
         <AvatarView
             presenter={presenter}
+            animClass={presenter.animClass}
+            triangle={presenter.triangle}
+            triangleVisible={presenter.triangleVisible}
             triggerUpdate={triggerUpdate}
         />
     );
