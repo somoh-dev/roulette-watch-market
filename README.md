@@ -1,4 +1,4 @@
-# Roulette MVP
+# Roulette & Watch Market
 
 A Single-page Roulette Application where users can spin the wheel for virtual money and buy/sell watches that fluctuate in price.
 
