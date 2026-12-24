@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Broke">
+  <rect width="400" height="400" fill="#141a2b"/>
+  <path d="M110 320V165a90 90 0 0 1 180 0v155z" fill="#8a909c"/>
+  <path d="M128 320V167a72 72 0 0 1 144 0v153z" fill="#a4abb8"/>
+  <rect x="85" y="315" width="230" height="30" rx="6" fill="#6b717d"/>
+  <text x="200" y="215" text-anchor="middle" font-family="Georgia, serif" font-size="50" font-weight="700" fill="#4b505b">0 €</text>
+</svg>

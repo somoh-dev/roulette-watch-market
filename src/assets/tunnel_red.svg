@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1300" preserveAspectRatio="xMidYMid slice">
+<defs><radialGradient id="g" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#000"/><stop offset=".25" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+<rect width="1000" height="1300" fill="#050505"/>
+<g transform="translate(500 650)"><g>
+<animateTransform attributeName="transform" type="scale" values="1;2.1025" dur="4s" calcMode="spline" keyTimes="0;1" keySplines=".45 .3 .7 .75" repeatCount="indefinite"/>
+<rect x="-14.4" y="-18.0" width="28.8" height="36.0" fill="none" stroke="#4d0703" stroke-width="2.3"/>
+<rect x="-20.9" y="-26.1" width="41.8" height="52.2" fill="none" stroke="#8a0f08" stroke-width="3.4"/>
+<rect x="-30.3" y="-37.8" width="60.6" height="75.7" fill="none" stroke="#4d0703" stroke-width="4.9"/>
+<rect x="-43.9" y="-54.9" width="87.8" height="109.8" fill="none" stroke="#8a0f08" stroke-width="7.1"/>
+<rect x="-63.7" y="-79.6" width="127.3" height="159.1" fill="none" stroke="#4d0703" stroke-width="10.3"/>
+<rect x="-92.3" y="-115.4" width="184.6" height="230.8" fill="none" stroke="#8a0f08" stroke-width="15.0"/>
+<rect x="-133.8" y="-167.3" width="267.7" height="334.6" fill="none" stroke="#4d0703" stroke-width="21.7"/>
+<rect x="-194.1" y="-242.6" width="388.1" height="485.2" fill="none" stroke="#8a0f08" stroke-width="31.5"/>
+<rect x="-281.4" y="-351.7" width="562.8" height="703.5" fill="none" stroke="#4d0703" stroke-width="45.7"/>
+<rect x="-408.0" y="-510.0" width="816.0" height="1020.0" fill="none" stroke="#8a0f08" stroke-width="66.3"/>
+<rect x="-591.6" y="-739.5" width="1183.2" height="1479.0" fill="none" stroke="#4d0703" stroke-width="96.1"/>
+</g></g>
+<rect width="1000" height="1300" fill="url(#g)"/>
+</svg>
