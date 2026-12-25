@@ -1,19 +1,54 @@
 # Roulette & Watch Market
 
-A Single-page Roulette Application where users can spin the wheel for virtual money and buy/sell watches that fluctuate in price.
+A single-page roulette application where users can spin the wheel for virtual money and buy/sell watches that fluctuate in price.
 
-> **Note:** The live demo is no longer online. The app can be run locally with your own keys, see Setup.
+![The roulette wheel with owned watches to the left and the player to the right](docs/screenshots/wheel.png)
+
+> **Note:** The live demo is no longer online, but the app runs locally in demo mode without any keys, see Setup.
+
+## Screenshots
+
+| Watch market | Watch details |
+| --- | --- |
+| ![Watch market with watches to buy](docs/screenshots/market.png) | ![Details of one watch](docs/screenshots/details.png) |
+| **Selling a watch** | **Login in demo mode** |
+| ![A sale in progress in the list of owned watches](docs/screenshots/selling.png) | ![Login page with the guest button](docs/screenshots/login.png) |
+
+The screenshots show the app in demo mode. The interface was redesigned after the school project; the game rules are the same.
 
 ## Setup
 
+Requires Node.js 20.19+ or 22.12+.
+
 ```bash
+git clone https://github.com/PersiskaPrinsen/roulette-watch-market.git
+cd roulette-watch-market
 npm install
-cp .env.example .env.local   # then fill in your own values
-npm run dev         # local dev server
-npm run build       # production build
+npm run dev         # local dev server, open the address it prints
 ```
 
-The app needs a Firebase project (Authentication and Firestore) and a RapidAPI key for the Watch Database API. Watch images can optionally be loaded through an image proxy. All variables are listed in `.env.example`. `.env.local` is ignored by git.
+`npm run build` creates a production build.
+
+### Demo mode (no keys)
+
+Without keys the app starts in demo mode. Click **Play as guest** to play the whole game:
+
+- **Accounts** are turned off, so progress is not saved.
+- **The market** shows twelve invented watches from three invented brands (`src/demoWatches.js`). Choose a brand and press **Search**.
+
+### With your own keys
+
+```bash
+cp .env.example .env.local   # then fill in your own values and restart the dev server
+```
+
+| Service | Variables | Gives you |
+| --- | --- | --- |
+| Firebase project with email/password sign-in and Firestore | `VITE_FIREBASE_*` | Accounts and saved progress |
+| RapidAPI key for the Watch Database API | `VITE_RAPIDAPI_KEY` | Real watches in the market |
+| Image proxy (optional) | `VITE_PROXY_*` | Watch images loaded through a proxy |
+
+The services are independent: if only one of them is configured, the other stays in demo mode. `.env.local` is ignored by git.
 
 ## Architecture
 
@@ -22,6 +57,7 @@ The app follows the Model–View–Presenter pattern:
 - **Model** (`src/model/modelapp.js`): game state and rules as a plain JavaScript object, with no React or Firebase code. `src/mobxReactiveModel.js` makes it observable with MobX.
 - **Presenters** (`src/presenters`): read from the model, handle user actions and pass data and callbacks to the views.
 - **Views** (`src/views`): React components that render the UI.
+- **Demo mode** (`src/demoMode.js`): decides from the environment variables which services are available. The demo watches have the same format as the API response, so the model works the same way in both cases.
 - **Routing** (`src/App.jsx`): shows the login and register routes to signed-out users, and the game routes to signed-in users and guests.
 
 ### How Firebase connects to the model

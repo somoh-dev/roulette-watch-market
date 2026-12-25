@@ -14,12 +14,12 @@ class WatchDetailsPresenterLogic {
   get isOwned() {
     // guards against re-buying the same watch while browsing the market
     return this.model.market.ownedWatches.some(
-      w => w.id === this.watch.id
+      w => w.id === this.watch?.id
     );
   }
 
   get canBuy() {
-    const price = Number(this.watch.priceInEuro);
+    const price = Number(this.watch?.priceInEuro);
     return (
       !this.isOwned &&
       !Number.isNaN(price) &&
@@ -51,6 +51,7 @@ export const WatchDetailsPresenter = observer(function WatchDetailsPresenter(pro
   return (
     <WatchDetailsView
       watch={props.watch}
+      balance={props.model.balance}
       isOwned={presenter.isOwned}
       canBuy={presenter.canBuy}
       onBuy={presenter.onBuy.bind(presenter)}

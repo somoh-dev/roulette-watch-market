@@ -6,11 +6,12 @@ export function MarketView(props) {
   // header houses the minimal brand selector used for fetching batches
   return (
     <div className="marketView">
-      <div className="marketHeader" style={{ display: "flex", justifyContent: "center", gap: "0.75rem", alignItems: "center", marginBottom: "0.5rem" }}>
+      <h1 className="marketTitle">Watch Market</h1>
+      <div className="marketHeader">
         <select
+          aria-label="Brand"
           value={props.brandName || ""}
           onChange={(e) => props.onTypeChangeACB && props.onTypeChangeACB(e.target.value)}
-          style={{ padding: "0.4rem 0.6rem", fontSize: "1rem", borderRadius: "6px" }}
         >
           <option value="">Choose brand</option>
           {(props.watchBrands || []).map((b) => (
@@ -19,8 +20,9 @@ export function MarketView(props) {
         </select>
 
         <button
+          className="primaryButton"
           onClick={() => props.onSearchClickACB && props.onSearchClickACB()}
-          style={{ padding: "0.45rem 0.8rem", fontSize: "1rem", borderRadius: "6px", background: "#1e6a87", color: "white", border: "none", cursor: "pointer" }}
+          disabled={!props.brandName}
         >
           Search
         </button>
@@ -30,6 +32,7 @@ export function MarketView(props) {
         <div className="marketWatchGrid">
           <WatchGridPresenter
             watches={props.watches}
+            balance={props.balance}
             onSelectWatch={props.onSelectWatch}
             onBuyWatch={props.onBuyWatch}
             promise={props.promise}
@@ -39,43 +42,34 @@ export function MarketView(props) {
 
           {/* paging */}
           {/* buttons reuse presenter logic so cached vs remote pagination feels the same */}
-          <div style={{ marginTop: "20px", textAlign: "center" }}>
+          <div className="marketPaging">
             <button
+              className="ghostButton"
               onClick={props.onPreviousPage}
               disabled={!props.hasPreviousPage}
-              style={{
-                padding: "10px 20px",
-                fontSize: "16px",
-                backgroundColor: props.hasPreviousPage ? "#006699" : "#777777",
-                color: "white",
-                border: "none",
-                borderRadius: "4px",
-                cursor: props.hasPreviousPage ? "pointer" : "default",
-                marginRight: "0.75rem",
-              }}
             >
               Previous page
             </button>
 
             <button
+              className="ghostButton"
               onClick={props.onNextPage}
               disabled={!props.hasNextPage}
-              style={{
-                padding: "10px 20px",
-                fontSize: "16px",
-                backgroundColor: props.hasNextPage ? "#006699" : "#777777",
-                color: "white",
-                border: "none",
-                borderRadius: "4px",
-                cursor: props.hasNextPage ? "pointer" : "default",
-              }}
             >
               Next page
             </button>
           </div>
         </div>
       ) : (
-        <div className="marketEmpty" style={{ color: "white" }}>No watches loaded yet</div>
+        <div className="marketEmpty">
+          {props.promise && !props.data && !props.error ? (
+            <SuspenseView loading={true} />
+          ) : props.error ? (
+            "The watches could not be loaded. Please try again."
+          ) : (
+            "Choose a brand and press Search to see watches."
+          )}
+        </div>
       )}
     </div>
   );

@@ -75,7 +75,8 @@ export function useProxiedImage(originalUrl) {
       const controller = new AbortController();
       const promise = (async () => {
         // without a configured proxy, let the browser load the image directly
-        if (!PROXY_HOST) return originalUrl;
+        // (demo watches are data URLs and never need a proxy)
+        if (!PROXY_HOST || originalUrl.startsWith("data:")) return originalUrl;
         const proxyBase = makeProxyBase();
         const headers = proxyHeaders();
         const resp = await fetch(proxyBase + originalUrl, { headers, mode: "cors", signal: controller.signal });

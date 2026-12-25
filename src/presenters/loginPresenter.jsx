@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { observer } from "mobx-react-lite"
 import { signIn } from "../fireAuthentication.js"
+import { ACCOUNTS_ENABLED } from "../demoMode.js"
 import { LoginView } from "../views/loginView.jsx"
 
 // Presenter logic class - handles login functionality only
@@ -39,7 +40,7 @@ class LoginPresenterLogic {
 
     // ----- Derived state -----
     get signInDisabled() {
-        return !this.email || !this.password || !!this.loading
+        return !ACCOUNTS_ENABLED || !this.email || !this.password || !!this.loading
     }
 
     // ----- Actions -----
@@ -136,6 +137,7 @@ export const LoginPresenter = observer(
                 errorMessage={presenter.errorMessage}
                 loading={presenter.loading}
                 signInDisabled={presenter.signInDisabled}
+                accountsEnabled={ACCOUNTS_ENABLED}
                 onEmailChanged={onEmailChangedACB}
                 onPasswordChanged={onPasswordChangedACB}
                 onSignInClicked={onSignInClickedACB}

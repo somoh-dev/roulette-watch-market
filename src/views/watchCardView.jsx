@@ -1,9 +1,12 @@
 import { observer } from "mobx-react-lite";
 import { useProxiedImage } from "../hooks/useProxiedImage";
 import { SuspenseView } from "./suspenseView";
+import { formatMoney } from "../formatMoney.js";
 
 export const WatchCardView = observer(function WatchCardView(props) {
   const w = props.watch;
+  // the model refuses the purchase anyway, this only shows it on the button
+  const tooExpensive = props.balance != null && Number(w.currentPrice) > props.balance;
 
   // useProxiedImage hook provides loading state for individual watch images
   const { src: imageSrc, loading, error } = useProxiedImage(w && w.image);
@@ -32,7 +35,7 @@ export const WatchCardView = observer(function WatchCardView(props) {
           <SuspenseView loading={loading} />
         ) : (
           <img
-            src={imageSrc || ""}
+            src={imageSrc || undefined}
             alt={`${w.brand} ${w.model}`}
             className="watchImage"
           />
@@ -41,13 +44,13 @@ export const WatchCardView = observer(function WatchCardView(props) {
 
       <div className="watchInfo">
         <div className="watchName">
-          {w.brand} {w.model}
+          <span className="watchBrand">{w.brand}</span> {w.model}
         </div>
 
         <div className="watchPriceRow">
           <div className="watchPrice">
             {w.currentPrice != null
-              ? `${w.currentPrice} €`
+              ? `${formatMoney(w.currentPrice)} €`
               : "Price not available"}
           </div>
 
@@ -60,7 +63,7 @@ export const WatchCardView = observer(function WatchCardView(props) {
               const sign = isPositive ? "+" : ""; // zero or negative show without +
               return (
                 <div className={cls}>
-                  {`${sign}${diff} €`}
+                  {`${sign}${formatMoney(diff)} €`}
                 </div>
               );
             })()
@@ -68,8 +71,8 @@ export const WatchCardView = observer(function WatchCardView(props) {
         </div>
 
         {w.riskType && (
-          <div className="watchRisk">
-            Risk: {w.riskType.toUpperCase()}
+          <div className={`watchRisk ${w.riskType}`}>
+            {w.riskType} risk
           </div>
         )}
 
@@ -96,17 +99,19 @@ export const WatchCardView = observer(function WatchCardView(props) {
         </button>
 
         {props.onSell && (
-          <button onClick={sellACB}>
-              Sell
-          </button> 
+          <button className="cardPrimary" onClick={sellACB} disabled={!!props.pendingMeta}>
+            {props.pendingMeta ? "Selling…" : "Sell"}
+          </button>
         )}
           
     
 
         {props.onBuy && (
           <button
+            className="cardPrimary"
             onClick={buyACB}
-            disabled={w.currentPrice == null}
+            disabled={w.currentPrice == null || tooExpensive}
+            title={tooExpensive ? "Your balance is too low" : undefined}
           >
             Buy
           </button>

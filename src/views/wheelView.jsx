@@ -50,34 +50,39 @@ export const WheelView = observer(({ model, presenter, resultMessage, inputAmoun
         <>
           {/* overlay sits outside wheel container so it can fade independently */}
           <div className="result-overlay">
-            <div className="result-text">{resultMessage}</div>
+            <div className={`result-text ${resultMessage.startsWith("WIN") ? "win" : "loss"}`}>{resultMessage}</div>
           </div>
         </>
       )}
       <div className="wheel-container">
-        <div className="pointer" />
-        <div
-          className={`wheel ${model.spinning ? "spinning" : ""}`}
-          style={{ transform: `rotate(${model.renderAngle}deg)` }}
-          onTransitionEnd={onTransitionEnd}
-        />
-        <div className="controls">
-          <input
-            className="bet-input"
-            type="text"
-            inputMode="numeric"
-            pattern="[0-9]*"
-            value={inputAmount}
-            onKeyDown={e => {
-              if (e.ctrlKey || e.metaKey) return;
-              const allowed = ["Backspace","Delete","ArrowLeft","ArrowRight","Home","End","Tab","Enter"];
-              if (allowed.includes(e.key)) return;
-              if (!/^[0-9]$/.test(e.key)) e.preventDefault();
-            }}
-            onPaste={handleInput}
-            onChange={handleInput}
-            placeholder="Enter bet amount"
+        <div className="wheel-stage">
+          <div className="pointer" />
+          <div
+            className={`wheel ${model.spinning ? "spinning" : ""}`}
+            style={{ transform: `rotate(${model.renderAngle}deg)` }}
+            onTransitionEnd={onTransitionEnd}
           />
+        </div>
+        <div className="controls">
+          <label className="bet-field">
+            <span>Bet (€)</span>
+            <input
+              className="bet-input"
+              type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              value={inputAmount}
+              onKeyDown={e => {
+                if (e.ctrlKey || e.metaKey) return;
+                const allowed = ["Backspace","Delete","ArrowLeft","ArrowRight","Home","End","Tab","Enter"];
+                if (allowed.includes(e.key)) return;
+                if (!/^[0-9]$/.test(e.key)) e.preventDefault();
+              }}
+              onPaste={handleInput}
+              onChange={handleInput}
+              placeholder="Amount"
+            />
+          </label>
           <span className={`bet-wrap ${model.betType === "black" ? "bet-selected" : ""}`}>
             <button
               className="bet-button bet-black"

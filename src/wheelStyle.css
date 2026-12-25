@@ -1,82 +1,94 @@
 :root {
-	--wheel-size: 360px;
+	--wheel-size: min(480px, 46vw, 66vh, 100vw - 580px); /* the side panels take at least 540px */
 	--spin-duration: 4s;
 }
 
 .wheel-container {
-	/* fill the available height from the parent (.app-main). Using viewport-based
-	   measurements here caused the container to be slightly taller than its parent
-	   and created a white gap at the bottom. */
-	height: 100%;
-	min-height: 0;
-	position: relative;
+	min-height: 100%;
+	overflow: hidden; /* the corners of the rotated wheel box must not cause scrolling */
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
 	align-items: center;
-	gap: 12px;
+	gap: 2.25rem;
+	padding: 2rem 1rem;
 	user-select: none;
 }
 
-/* pointer (at top center) */
-.pointer {
-	position: absolute;
-	/* position pointer at the top edge of the centered wheel */
-	top: calc(50% - var(--wheel-size)/1.6 + 18px);
-	left: 50%;
-	transform: translateX(-50%);
-	width: 0;
-	height: 0;
-	border-left: 12px solid transparent;
-	border-right: 12px solid transparent;
-	border-bottom: 18px solid #757474;
-	z-index: 5;
-	filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
-}
-
-/* the wheel itself */
-.wheel {
+.wheel-stage {
+	position: relative;
 	width: var(--wheel-size);
 	height: var(--wheel-size);
+}
+
+/* golden marker at the top, pointing down at the winning field */
+.pointer {
+	position: absolute;
+	top: -14px;
+	left: 50%;
+	z-index: 1;
+	width: 34px;
+	height: 46px;
+	transform: translateX(-50%);
+	background: linear-gradient(90deg, #fbe9b0, #c8963a 55%, #8a5d18);
+	clip-path: polygon(0 0, 100% 0, 100% 30%, 50% 100%, 0 30%);
+}
+
+/* the wheel itself: finishSpin runs when the transform transition ends */
+.wheel {
+	width: 100%;
+	height: 100%;
 	border-radius: 50%;
-	background-repeat: no-repeat;
-	background-position: center;
-	background-size: cover;
-	background-image: url("./assets/wheel2.png");
-	/* fallback color if image not found */
-	background-color: #222;
-	transform-origin: 50% 50%;
-	/* default transition so changing `transform` animates */
+	background: url("./assets/wheel.svg") center / cover no-repeat;
 	transition: transform var(--spin-duration) cubic-bezier(.06,.62,.16,1);
-	box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+	box-shadow: 0 24px 60px rgba(0,0,0,0.5);
 }
 
 .controls {
 	display: flex;
-	gap: 8px;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: flex-end;
+	gap: 0.8rem;
 }
 
-.controls button {
-	padding: 8px 12px;
-	border-radius: 6px;
-	border: 1px solid #ccc;
-	background: #fff;
+.bet-field { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.86rem; color: var(--gold-light); }
+
+.bet-input {
+	width: 8rem;
+	height: 3.1rem;
+	padding: 0 0.9rem;
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	background: rgba(4, 18, 14, 0.75);
+	color: var(--text);
+	font-size: 1.1rem;
+	font-variant-numeric: tabular-nums;
+}
+
+.bet-wrap { border-radius: 12px; }
+.bet-wrap.bet-selected { box-shadow: 0 0 0 3px var(--gold); }
+
+.bet-button {
+	height: 3.1rem;
+	padding: 0 1.4rem;
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	border-radius: 10px;
+	color: #fff;
+	font-weight: 600;
 	cursor: pointer;
 }
+.bet-button.bet-black { background: linear-gradient(180deg, #33373e, #121417); }
+.bet-button.bet-red { background: linear-gradient(180deg, #d5363f, #951720); }
+.bet-button:hover:enabled { filter: brightness(1.15); }
+.bet-button:disabled { opacity: 0.55; cursor: not-allowed; }
 
-.controls button:disabled {
-	opacity: 0.5;
-	cursor: not-allowed;
-}
-
-.status {
-	text-align: center;
-	font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
-	font-size: 14px;
-	color: #111;
-}
-
-/* small screens: scale down the wheel */
-@media (max-width: 480px) {
-	:root { --wheel-size: 260px; }
+@media (max-width: 900px) {
+	:root { --wheel-size: min(380px, 78vw); }
+	.wheel-container { min-height: 0; padding: 2.5rem 1rem; }
+	.controls { width: min(380px, 100%); }
+	.bet-field { flex: 1 1 100%; }
+	.bet-input { width: 100%; }
+	.bet-wrap { flex: 1; }
+	.bet-button { width: 100%; }
 }

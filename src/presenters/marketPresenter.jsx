@@ -131,6 +131,7 @@ export const MarketPresenter = observer(function MarketPresenter(props) {
   return (
     <MarketView
       model={props.model}
+      balance={props.model.balance}
       watches={presenter.currentPage}
       selectedWatch={presenter.selectedWatch}
       isBuying={presenter.isBuying}

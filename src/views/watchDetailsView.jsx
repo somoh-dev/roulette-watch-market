@@ -1,4 +1,5 @@
 import { useProxiedImage } from "../hooks/useProxiedImage";
+import { formatMoney } from "../formatMoney.js";
 
 export function WatchDetailsView(props) {
   const w = props.watch;
@@ -29,14 +30,14 @@ export function WatchDetailsView(props) {
   // layout mirrors the card but with the extra metadata the API provides
   return (
     <div className="watchDetails">
-      <button onClick={backACB}>Back</button>
+      <button className="ghostButton" onClick={backACB}>← Back to market</button>
 
       <h2>
         {w.brand} {w.model}
       </h2>
 
       <img
-        src={imageSrc || ""}
+        src={imageSrc || undefined}
         alt={`${w.brand} ${w.model}`}
         className="watchDetailImage"
       />
@@ -48,15 +49,17 @@ export function WatchDetailsView(props) {
         <div>
           <strong>Price:</strong>{" "}
           {w.currentPrice != null
-            ? `${w.currentPrice} €`
+            ? `${formatMoney(w.currentPrice)} €`
             : "Not available"}
         </div>
       </div>
 
       <div className="watchDetailActions">
         <button
+          className="primaryButton"
           onClick={buyACB}
-          disabled={w.currentPrice == null}
+          disabled={w.currentPrice == null || Number(w.currentPrice) > props.balance}
+          title={Number(w.currentPrice) > props.balance ? "Your balance is too low" : undefined}
         >
           Buy
         </button>

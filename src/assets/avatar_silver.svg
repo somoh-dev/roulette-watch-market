@@ -1,9 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="silver medal">
-  <rect width="400" height="400" fill="#141a2b"/>
-  <path d="M130 50h55l45 120h-60z" fill="#2f5fb3"/>
-  <path d="M270 50h-55l-45 120h60z" fill="#4a7fd6"/>
-  <circle cx="200" cy="245" r="95" fill="#8993a1"/>
-  <circle cx="200" cy="245" r="80" fill="#ccd3dc"/>
-  <circle cx="200" cy="245" r="66" fill="none" stroke="#8993a1" stroke-width="5"/>
-  <path d="M200 193l15.300 31 34.200 5-24.700 24.100 5.800 34L200 271l-30.600 16.100 5.800-34L150.500 229l34.200-5z" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+<defs><radialGradient id="bg" cx=".5" cy=".35" r=".8"><stop stop-color="#5c6f86"/><stop offset="1" stop-color="#1b2532"/></radialGradient>
+<linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".5" stop-color="#8d99a6"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<clipPath id="c"><circle cx="120" cy="120" r="108"/></clipPath></defs>
+<circle cx="120" cy="120" r="118" fill="url(#ring)"/><circle cx="120" cy="120" r="108" fill="url(#bg)"/>
+<g clip-path="url(#c)">
+<path d="M28 240c2-48 34-70 72-76l20 14 20-14c38 6 70 28 72 76z" fill="#f7f8fa"/><path d="M28 240c2-46 34-68 68-75l24 63 24-63c34 7 66 29 68 75z" fill="#39475a"/><path d="M96 165l24 63-34-22 6-8-14-4zM144 165l-24 63 34-22-6-8 14-4z" fill="#4a5b72"/><path d="M113 176h14l-4 11 7 34-10 14-10-14 7-34z" fill="#a9b6c6"/>
+<path d="M103 138h34v24c0 10-34 10-34 0z" fill="#c98d5e"/>
+<circle cx="83" cy="108" r="9" fill="#c98d5e"/><circle cx="157" cy="108" r="9" fill="#c98d5e"/>
+<path d="M84 92c0-28 16-42 36-42s36 14 36 42v18c0 24-17 42-36 42s-36-18-36-42z" fill="#e0a878"/>
+<path d="M120 109l-5 14h8" fill="none" stroke="#b97b4e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 99h27v8c0 14-24 14-27 0zM123 99h27v8c-3 14-27 14-27 0z" fill="#14181e"/><path d="M84 101h72" stroke="#14181e" stroke-width="4"/><path d="M96 103l8 0M129 103l8 0" stroke="#7e90a5" stroke-width="3" stroke-linecap="round"/><path d="M106 131q14 11 28 0" fill="none" stroke="#8c4632" stroke-width="3.6" stroke-linecap="round"/>
+<path d="M81 98c-7-36 12-58 42-57 26 1 42 22 36 57-3-11-6-18-10-23-24 4-44-2-54-10-6 8-11 18-14 33z" fill="#2c1d17"/><path d="M96 62c12 9 30 13 50 11" fill="none" stroke="#56423a" stroke-width="3" stroke-linecap="round"/></g>
 </svg>

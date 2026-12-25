@@ -1,5 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Player">
-  <rect width="400" height="400" fill="#141a2b"/>
-  <circle cx="200" cy="150" r="62" fill="#7f8ca6"/>
-  <path d="M80 340c0-72 52-112 120-112s120 40 120 112z" fill="#7f8ca6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+<defs><radialGradient id="bg" cx=".5" cy=".35" r=".8"><stop stop-color="#3f8a78"/><stop offset="1" stop-color="#133b33"/></radialGradient>
+<linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#cfe3da"/><stop offset=".5" stop-color="#6d9484"/><stop offset="1" stop-color="#cfe3da"/></linearGradient>
+<clipPath id="c"><circle cx="120" cy="120" r="108"/></clipPath></defs>
+<circle cx="120" cy="120" r="118" fill="url(#ring)"/><circle cx="120" cy="120" r="108" fill="url(#bg)"/>
+<g clip-path="url(#c)">
+<path d="M28 240c2-48 34-70 72-76l20 14 20-14c38 6 70 28 72 76z" fill="#dfe7e2"/><path d="M100 164l20 14 20-14 8 8-28 24-28-24z" fill="#b9c8c0"/><path d="M120 196v44" stroke="#b9c8c0" stroke-width="3"/>
+<path d="M103 138h34v24c0 10-34 10-34 0z" fill="#c98d5e"/>
+<circle cx="83" cy="108" r="9" fill="#c98d5e"/><circle cx="157" cy="108" r="9" fill="#c98d5e"/>
+<path d="M84 92c0-28 16-42 36-42s36 14 36 42v18c0 24-17 42-36 42s-36-18-36-42z" fill="#e0a878"/>
+<circle cx="106" cy="107" r="4.2" fill="#2b2320"/><circle cx="134" cy="107" r="4.2" fill="#2b2320"/><path d="M120 109l-5 14h8" fill="none" stroke="#b97b4e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M97 95q9-5 17 0M143 95q-9-5-17 0" fill="none" stroke="#2c1d17" stroke-width="4" stroke-linecap="round"/><path d="M106 131q14 9 28 0" fill="none" stroke="#8c4632" stroke-width="3.6" stroke-linecap="round"/>
+<path d="M81 98c-6-34 12-56 40-56 27 0 44 20 38 56-3-12-8-20-15-25-16 6-36 6-48-1-8 6-12 14-15 26z" fill="#2c1d17"/><path d="M96 52c4-16 22-22 34-15-8 1-12 5-13 10z" fill="#2c1d17"/></g>
 </svg>

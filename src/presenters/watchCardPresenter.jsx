@@ -37,6 +37,7 @@ export const WatchCardPresenter = observer(function WatchCardPresenter(props) {
   return (
     <WatchCardView
       watch={presenter.watch}
+      balance={props.balance}
       onSelect={presenter.onSelect.bind(presenter)}
       onBuy={presenter.onBuy.bind(presenter)}
     />

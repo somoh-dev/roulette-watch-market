@@ -1,6 +1,7 @@
 import { observer } from "mobx-react-lite";
 import { useState, useMemo, useCallback } from "react";
 import { AvatarView } from "../views/avatarView";
+import { formatMoney } from "../formatMoney.js";
 import { signOutUser } from "../fireAuthentication.js"; // Firebase sign-out logic
 import avatarGold from "../assets/avatar_gold.svg";
 import avatarSilver from "../assets/avatar_silver.svg";
@@ -37,9 +38,7 @@ class AvatarPresenterLogic {
 
     // ----- Business logic methods -----
     formatMoney(value) {
-        const n = Number(value);
-        if (!Number.isFinite(n)) return "—";
-        return n.toFixed(2);
+        return formatMoney(value);
     }
 
     getAvatarImage() {
@@ -113,16 +112,24 @@ class AvatarPresenterLogic {
         else return 0; // already max
     }
 
-    get userLabelFontSize() {
-        // Calculate responsive font size based on email length
-        const label = this.userLabel || "guest";
-        const len = label.length;
-        
-        if (len > 48) return 1;
-        else if (len > 36) return 1.4;
-        else if (len > 24) return 1.8;
-        else if (len > 16) return 2.4;
-        else return 3;
+    // name of the current level and how far (0-100) the player is towards the next one
+    get levelName() {
+        // follows the image, so the text and the avatar always show the same level
+        const names = {
+            [avatarGold]: "Gold",
+            [avatarSilver]: "Silver",
+            [avatarBronze]: "Bronze",
+            [avatarPlaceholder]: "Beginner",
+            [avatarBroke]: "Broke",
+        };
+        return names[this.getAvatarImage()];
+    }
+
+    get goalProgress() {
+        const bal = this.avatarBalance;
+        if (bal >= 25000) return 100;
+        const [from, to] = bal < 1000 ? [0, 1000] : bal < 10000 ? [1000, 10000] : [10000, 25000];
+        return Math.max(0, Math.round(((bal - from) / (to - from)) * 100));
     }
 
     // ----- Actions -----

@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { observer } from "mobx-react-lite"
 import { signUp } from "../fireAuthentication.js"
+import { ACCOUNTS_ENABLED } from "../demoMode.js"
 import { RegisterView } from "../views/registerView.jsx"
 
 // Presenter logic class for registration
@@ -39,7 +40,7 @@ class RegisterPresenterLogic {
 
     // ----- Derived state -----
     get signUpDisabled() {
-        return !this.email || !this.password || !!this.loading
+        return !ACCOUNTS_ENABLED || !this.email || !this.password || !!this.loading
     }
 
     // ----- Actions -----

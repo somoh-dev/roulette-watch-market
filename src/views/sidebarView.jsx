@@ -33,24 +33,27 @@ export function SidebarView(props) {
     // toggles between "buy" and "back" based on the active center panel
     return (
         <div className="sidebar">
-            <h3>Your Watches</h3>
+            <h2>Your Watches</h2>
 
             <div className="watchList">
+                {(props.watches || []).length === 0 && (
+                    <p className="watchListEmpty">You do not own any watches yet. Buy one and sell it when the price is right.</p>
+                )}
                 {(props.watches || []).map(renderWatch)}
             </div>
 
             {inMarket ? (
-                <button className="backButton" onClick={backToWheelACB}>
-                    ← BACK TO WHEEL
+                <button className="primaryButton" onClick={backToWheelACB}>
+                    ← Back to wheel
                 </button>
             ) : (
                 <button
-                    className={"buyMoreButton" + (props.spinning ? " disabled" : "")}
+                    className={"primaryButton" + (props.spinning ? " disabled" : "")}
                     onClick={props.spinning ? undefined : buyMoreACB}
                     disabled={props.spinning}
                     title={props.spinning ? "Cannot buy while wheel is spinning" : "Buy watches"}
                 >
-                    BUY WATCHES
+                    Buy watches
                 </button>
             )}
           </div>

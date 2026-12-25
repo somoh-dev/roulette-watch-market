@@ -1,10 +1,14 @@
 import { PROXY_URL, PROXY_KEY } from "./apiConfig.js";
+import { DEMO_MARKET } from "./demoMode.js";
+import { fetchDemoWatches } from "./demoWatches.js";
 
 // Fetches watch data for the chosen brand and page. This is the only watch API call used in the MVP.
 export function BrandToFetch(brandId, page = 1) {
   if (!brandId) {
     return Promise.reject(new Error("Brand ID is required"));
   }
+
+  if (DEMO_MARKET) return fetchDemoWatches(brandId, page);
 
   const endpoint = `/watches/make/${brandId}/page/${page}/limit/20`;
 

@@ -1,480 +1,292 @@
-/* Global layout and small helpers */
-html, body {
-  height: 100%;
+/* Theme: green felt, dark wood and gold */
+:root {
+  --felt: #0f4a38;
+  --felt-dark: #06211a;
+  --panel: #0a1512;
+  --panel-light: #13231e;
+  --line: rgba(226, 189, 100, 0.24);
+  --gold: #e2bd64;
+  --gold-light: #f8e3a1;
+  --text: #f4efe2;
+  --muted: #a9b8b0;
+  --up: #58d08a;
+  --down: #ff7d73;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  background: var(--felt-dark);
+  color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2 { font-family: var(--serif); font-weight: 600; }
+
+button, input, select { font: inherit; }
+
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
+}
+
+/* ----- buttons ----- */
+.primaryButton, .ghostButton, .watchActions button, .authButton {
+  border-radius: 10px;
+  padding: 0.7rem 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  transition: filter 140ms ease, background 140ms ease;
+}
+
+.primaryButton, .watchActions .cardPrimary, .authGuest {
+  border-color: transparent;
+  background: linear-gradient(180deg, #f3d68b, #c9973c);
+  color: #2a1c06;
+}
+
+.primaryButton:hover:enabled, .ghostButton:hover:enabled, .watchActions button:hover:enabled, .authButton:hover:enabled { filter: brightness(1.12); }
+
+.primaryButton:disabled, .ghostButton:disabled, .watchActions button:disabled, .authButton:disabled {
+  cursor: not-allowed;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: transparent;
+  color: rgba(244, 239, 226, 0.42);
+}
+
+/* ----- layout: watches | wheel or market | player ----- */
+.app {
+  display: grid;
+  grid-template-columns: minmax(270px, 21vw) minmax(0, 1fr) minmax(270px, 21vw);
+  height: 100vh;
+}
+
+.app-main { overflow: auto; }
+
+.app-main.view-wheel { background: radial-gradient(circle at 50% 42%, #1a6a51 0%, var(--felt) 38%, var(--felt-dark) 100%); }
+.app-main.view-market { background: radial-gradient(circle at 50% 0%, #15483a 0%, #0a2b22 45%, var(--felt-dark) 100%); }
+
+/* The end-of-game overlay is position: fixed inside .avatarPanel,
+   so the panels must not use transform, filter or z-index. */
+.sidebarPanel, .avatarPanel {
+  background: linear-gradient(180deg, var(--panel-light), var(--panel) 55%);
+  min-height: 0;
+  overflow: auto;
+}
+.sidebarPanel { border-right: 1px solid var(--line); }
+.avatarPanel { border-left: 1px solid var(--line); }
+
+/* ----- sidebar with owned watches ----- */
+.sidebar { height: 100%; display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem 1.1rem; }
+.sidebar h2 { margin: 0; font-size: 1.5rem; }
+.watchList { flex: 1 1 auto; min-height: 0; overflow: auto; }
+
+.watchListEmpty {
   margin: 0;
-  padding: 0;
+  padding: 1.5rem 1.1rem;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
 }
 
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 2rem; /* remove bottom padding so the app can fit the viewport */
-  text-align: center;
-}
-
-/* Balance styles (now used inside avatar panel) */
-.balanceLabel { font-weight: 600; color: #ececec; font-size: 1.6rem; }
-.balanceAmount { font-weight: 700; color: #a0a0a0; font-size: 1.6rem; text-shadow: 0 0 2px rgba(66, 46, 75, 0.85); }
-.balanceAmount.balance-up { color: #2ecc40; transition: color 240ms cubic-bezier(.4,1.6,.6,1) 0ms; }
-.balanceAmount.balance-down { color: #e74c3c; transition: color 240ms cubic-bezier(.4,1.6,.6,1) 0ms; }
-.balanceAmount { transition: color 960ms cubic-bezier(.4,1.6,.6,1) 300ms; }
-
-/* Small styling for bet input */
-.bet-input { width: 8rem; padding: 0.25rem 0.5rem; margin-right: 0.5rem; border: 1px solid #ccc; border-radius: 4px; }
-.bet-wrap { display: inline-block; margin-left: 0.25rem; border-radius: 8px; padding: 2px; transition: box-shadow 160ms ease, border-color 160ms ease; }
-.bet-wrap.bet-selected { outline: none; box-shadow: none; border: none; }
-.bet-wrap.bet-selected .bet-button { box-shadow: 0 0 0px 1px #000000; }
-.bet-button { width: 5.5rem; height: 3rem; padding: 0.5rem 0.75rem; border-radius: 6px; border: none; cursor: pointer; font-weight: 700; color: white; }
-.bet-button.bet-black { background: #000; }
-.bet-button.bet-red { background: #c0392b; }
-.bet-button:disabled { filter: grayscale(0.7); cursor: default; }
-
-/* Result overlay for win/loss message */
-.result-overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: auto; z-index: 10000; }
-.result-text { pointer-events: auto; background: rgba(0,0,0,0.85); color: #fff; font-size: 2.25rem; font-weight: 800; padding: 1rem 1.5rem; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.45); transform: translateY(0); transition: opacity 220ms ease, transform 220ms ease; animation: fade-in 180ms ease forwards; will-change: opacity; }
-/* keep fade-in for entrance, remove fade-out so messages persist until dismissed */
-@keyframes fade-in { 0% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes triangle-fade { 0% { opacity: 1; } 100% { opacity: 0; } }
-
-/* Layout: left sidebar, center content, right avatar panel */
-.app { display: flex; align-items: center; gap: 1rem; padding: 0 1rem; min-height: 100vh; }
-.app-main {
-  /* position the main area between the two fixed side panels using viewport offsets
-     this ensures it can take the full remaining space regardless of #root max-width */
-  position: absolute;
-  left: 25vw;
-  right: 25vw;
-  top: 0;
-  bottom: 0;
-  min-height: 100vh;
-  overflow: auto;
-  box-sizing: border-box;
-  padding-bottom: 2rem;
-  /* per-view backgrounds (default none) */
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-}
-
-/* wheel view background */
-.app-main.view-wheel {
-  background-image: url("./assets/tunnel_red.svg"); background-size: 100% 200%; background-attachment: fixed; 
-}
-
-/* market view background */
-.app-main.view-market {
-  background-image: url("./assets/tunnel_blue.svg"); background-size: 100% 200%; background-attachment: fixed;
-}
-
-.sidebarPanel { position: fixed; left: 0; top: 0; width: 25vw; max-width: 34rem; min-width: 14rem; height: 100vh; padding: 0; box-sizing: border-box; z-index: 1000; display: flex; flex-direction: column; gap: 1rem; align-items: stretch; overflow: auto; background-image: url("./assets/Panel4.png"); background-size: 100% 100%; color: #dbdbdb; }
-
-/* Sidebar inner layout: make .sidebar fill the fixed panel and allow watch list to scroll */
-.sidebar { height: 100%; display: flex; flex-direction: column; gap: 0.75rem; padding: 1rem; box-sizing: border-box; }
-
-/* Sidebar heading */
-.sidebar h3 {
-  font-size: 2rem;
-  margin: 1rem;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-/* Watches area only: background image, rounded, scrollable */
-.sidebar .watchList {
-  background-color: rgba(163, 163, 163, 0.359);
-  border-style:ridge;
-  background-position: center;
-  box-shadow: 0 0 12px 8px rgba(76, 76, 75, 0.843);
-  border-radius: 8px;
+.sidebar .watchCard {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 0.5rem 0.8rem;
   padding: 0.75rem;
-  box-sizing: border-box;
-  flex: 1 1 auto;
-  min-height: 0; /* allow flex children to shrink correctly */
-  overflow: auto;
+  margin-bottom: 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
 }
+.sidebar .watchImageContainer { width: 64px; height: 64px; }
+.sidebar .watchName { white-space: normal; line-height: 1.3; }
+.sidebar .watchActions { grid-column: 1 / -1; }
+.sidebar .watchActions button { padding: 0.4rem 0.7rem; font-size: 0.86rem; }
 
-/* Compact watch card inside sidebar */
-.sidebar .watchList .watchCard {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem;
-  margin-bottom: 0.5rem;
-  box-sizing: border-box;
-  width: 100%;
-  background: rgba(0,0,0,0.12);
-  border-radius: 6px;
-  position: relative;
-  padding-right: 4.25rem; /* reserve space on the right for action buttons */
-}
-
-/* Reserve vertical space so the pending progress bar doesn't push other items */
-.sidebar .watchList .watchCard { padding-bottom: 1rem; }
-
-.sidebar .watchList .watchImageContainer {
-  width: 56px;
-  height: 56px;
-  border-radius: 6px;
-  flex: 0 0 56px;
-  background-color: white;
+/* ----- watch cards (sidebar and market) ----- */
+.watchImageContainer {
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  border-radius: 9px;
+  background: linear-gradient(160deg, #fffdf7, #e6dfcf);
 }
+.watchImage { width: 100%; height: 100%; object-fit: contain; display: block; }
+.watchInfo { min-width: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.watchName { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.watchBrand { color: var(--gold); }
+.watchPriceRow { display: flex; flex-wrap: wrap; gap: 0.15rem 0.6rem; font-variant-numeric: tabular-nums; }
+.watchDiff.positive { color: var(--up); }
+.watchDiff.negative { color: var(--down); }
+.watchRisk { font-size: 0.8rem; color: var(--muted); }
+.watchRisk::first-letter { text-transform: uppercase; }
+.watchRisk.high { color: var(--down); }
+.watchRisk.medium { color: var(--gold); }
+.watchRisk.low { color: var(--up); }
+.watchActions { display: flex; gap: 0.5rem; }
+.watchActions button { flex: 1; padding: 0.55rem 0.8rem; }
 
-.sidebar .watchList .watchImage {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 6px;
-}
+/* progress of a sale that takes a few seconds */
+.pendingProgress { display: none; height: 5px; margin-top: 0.2rem; border-radius: 99px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.pendingProgress.active { display: block; }
+.pendingProgressBar { height: 100%; background: var(--up); transition: width 200ms linear; }
 
-.sidebar .watchList .watchInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  min-width: 0;
-  overflow: visible; /* allow progress bar to be visible without being clipped */
-}
+/* ----- player panel ----- */
+.avatarView { min-height: 100%; display: flex; flex-direction: column; align-items: center; padding: 2.25rem 1.4rem 1.5rem; text-align: center; }
+.avatarImageWrapper { width: min(74%, 230px); }
+.avatarImage { display: block; width: 100%; }
 
-.sidebar .watchList .watchName {
-  font-size: 0.95rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.avatarLevel {
+  margin-top: 1rem;
+  padding: 0.25rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--gold);
+  font-size: 0.88rem;
+  font-weight: 600;
 }
+.avatarUserLabel { margin-top: 0.9rem; max-width: 100%; color: var(--muted); overflow-wrap: anywhere; }
 
-.sidebar .watchList .watchPrice {
-  font-size: 0.85rem;
-  color: #ddd;
-}
-
-.sidebar .watchList .watchDiff {
-  font-size: 0.85rem;
-  margin-top: 0; /* inline with price */
-}
-.sidebar .watchList .watchPriceRow {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-}
-
-/* Ensure risk text inside the compact sidebar watch card is left-aligned */
-.sidebar .watchList .watchRisk {
-  text-align: left;
-  color: #ddd;
-  font-size: 0.8rem;
-}
-
-/* Thin progress bar shown under a watch when a sell is pending */
-.sidebar .watchList .pendingProgress {
-  height: 6px;
-  background: rgba(0,0,0,0.08);
-  border-radius: 999px;
-  margin-top: 0.5rem;
-  overflow: hidden;
-}
-.sidebar .watchList .pendingProgressBar {
-  height: 100%;
-  background-color: #3be376;
-  width: 0%;
-  transition: width 200ms linear;
-}
-.sidebar .watchList .pendingProgress { opacity: 0; transition: opacity 220ms ease; }
-.sidebar .watchList .pendingProgress.active { opacity: 1; }
-.sidebar .watchList .watchDiff.positive { color: #2ecc40; }
-.sidebar .watchList .watchDiff.negative { color: #e74c3c; }
-
-.sidebar .watchList .watchActions {
-  display: flex;
-  gap: 0.25rem;
-  flex: 0 0 auto;
-  margin-left: auto; /* push actions to the far right */
-  align-items: center;
-  position: absolute; /* pin to the right at a consistent spot */
-  right: 0.5rem;
-  top: 50%;
-  transform: translateY(+30%);
-}
-
-.avatarPanel { position: fixed; right: 0; top: 0; width: 25vw; max-width: 34rem; min-width: 14rem; height: 100vh; padding: 0; box-sizing: border-box; z-index: 1000; display: flex; justify-content: flex-start; align-items: center; background-image: url("./assets/Panel5.png"); background-size: 100% 100%; }
-
-.avatarView {
-  width: 100%;
-  max-width: 720px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 1rem;
-  gap: 0.75rem;
-  height: 100%;
-  box-sizing: border-box;
-  padding-top: 1rem;
+.balanceAmount {
   position: relative;
-  /* make avatar area look like the sidebar's watch list */
-  background: rgba(0,0,0,0.14);
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
+  margin-top: 0.2rem;
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 2.6vw, 2.6rem);
+  font-variant-numeric: lining-nums tabular-nums;
+  transition: color 960ms ease 300ms;
 }
-.avatarUserLabel {
-  margin-top: 0.5rem;
-  color: #ffffff;
-  max-width: 100%;
-  text-align: center;
-  white-space: normal;
-  word-break: break-word;
-  overflow-wrap: anywhere;
-}
-.avatarImageWrapper {
-  width: 70%;
-  max-width: 220px;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  display: block;
-  box-shadow: 0 0 12px 8px rgba(76, 76, 75, 0.843);
-  background-color: rgba(0, 0, 0, 0.882);
-  border-radius: 6px;
-  border-style: ridge;
-  margin-top: 5rem;
-}
+.balanceAmount.balance-up { color: var(--up); transition: color 240ms ease; }
+.balanceAmount.balance-down { color: var(--down); transition: color 240ms ease; }
+.balanceTriangle { position: absolute; left: calc(100% + 0.4rem); top: 50%; transform: translateY(-50%) scale(0.6); }
 
-.avatarImage { width: 100%; height: 100%; border-radius: 0; object-fit: cover; display: block; }
+.avatarNextGoal { width: 100%; margin-top: 2rem; }
+.goalText { display: flex; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; font-size: 0.92rem; color: var(--muted); }
+.goalText strong { color: var(--text); font-weight: 600; }
+.goalBar { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.goalBarFill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #b57f2a, var(--gold-light)); transition: width 600ms ease; }
 
 .avatarSignOut {
+  width: 100%;
   margin-top: auto;
-  padding: 0.6rem 0.9rem;
-  width: 80%;
-  max-width: 320px;
-  background: #ffffffdd;
-  border: 1px solid rgba(0,0,0,0.08);
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 700;
-}
-
-/* Avatar-specific balance sizing and next-goal positioning */
-.avatarView .balanceAmount {
-  font-size: clamp(1.5rem, 2vw, 2.5rem); /* responsive balance font */
-  color: #ffffff;
-  text-align: center;
-  position: relative; /* allow triangle to be positioned without affecting centering */
-  display: inline-block; /* center the balance block itself so it's unaffected by the triangle */
-}
-
-.avatarNextGoal {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: 6.25rem; /* sit above the sign-out button with a little margin */
-  font-size: 2.5rem;
-  color: #ffffff;
-  background: rgba(0,0,0,0.18);
-  padding: 0.25rem 0.5rem;
-  border-radius: 6px;
-  text-shadow: 0 0 12px 6px rgba(66, 46, 75, 0.85);
-}
-.avatarView .balanceAmount .balanceTriangle,
-.avatarView .balanceTriangle {
-  position: absolute;
-  left: calc(100% + 0.5rem); /* place immediately to the right of the balance block */
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-/* Market view styling: similar card look to avatarView but with light-blue tint */
-.marketView {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  align-items: center; /* center-align the brand selector row */
-  padding: 1rem;
-  box-sizing: border-box;
-  padding-top: 1rem;
-  border-radius: 8px;
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
-}
-
-.marketView .marketWatchGrid {
-  width: 100%;
-  max-width: 1100px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.marketView .marketWatchGrid .watchGrid {
-  /* three-column grid of upright market cards */
-  display: grid;
-  grid-template-columns: repeat(3, minmax(180px, 1fr));
-  gap: 1rem;
-  padding: 0.5rem;
-  box-sizing: border-box;
-  background: rgba(255,255,255,0.02);
-  border-radius: 6px;
-}
-
-@media (max-width: 1200px) {
-  .marketView .marketWatchGrid .watchGrid {
-    grid-template-columns: repeat(2, minmax(220px, 1fr));
-  }
-}
-
-/* Make watch cards in the market look like the compact sidebar cards */
-.marketView .marketWatchGrid .watchGrid .watchCard {
-  /* taller, upright card layout */
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.5rem;
-  padding: 1rem;
-  box-sizing: border-box;
-  min-height: 400px;
-  width: 100%;
-  background: linear-gradient(180deg, rgba(129,177,255,0.22), rgba(89,144,220,0.18));
+  padding: 0.7rem;
+  border: 1px solid var(--line);
   border-radius: 10px;
-  position: relative;
-  box-shadow: 0 6px 18px rgba(60, 120, 180, 0.18);
-  border: 1px solid rgba(98,203,255,0.18);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
 }
+.avatarSignOut:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
 
-.marketView .marketWatchGrid .watchGrid .watchImageContainer {
-  width: 100%;
-  height: 310px;
-  border-radius: 8px;
-  background-color: white;
-  flex: 0 0 auto;
+/* ----- result of a spin and end of the game ----- */
+.result-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  padding: 1rem;
+  background: rgba(2, 12, 9, 0.55);
 }
-
-.marketView .marketWatchGrid .watchGrid .watchImage {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 8px;
+.result-text {
+  padding: 1.5rem 2.5rem;
+  border: 1px solid var(--gold);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  font-family: var(--serif);
+  font-size: 2.4rem;
+  text-align: center;
+  animation: fade-in 180ms ease;
 }
+.result-text.win { color: var(--up); }
+.result-text.loss { color: var(--down); }
+.result-text .primaryButton { font-family: var(--sans); font-size: 1rem; }
+.gameOverText { margin-bottom: 1.2rem; font-size: 1.5rem; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
-.marketView .marketWatchGrid .watchGrid .watchInfo {
+/* ----- market ----- */
+.marketView { max-width: 1100px; margin: 0 auto; padding: 2rem 1.75rem; display: flex; flex-direction: column; align-items: center; }
+.marketTitle { margin: 0 0 1.1rem; font-size: 2.2rem; }
+.marketHeader { display: flex; gap: 0.7rem; margin-bottom: 1.75rem; }
+.marketHeader select { min-width: 220px; max-width: 60vw; padding: 0.65rem 0.8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--text); }
+.marketEmpty { padding: 4rem 1rem; color: var(--muted); }
+.marketWatchGrid { width: 100%; display: flex; flex-direction: column; align-items: center; }
+
+.watchGrid { width: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1.1rem; }
+.watchGrid .watchCard {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  min-width: 0;
-  overflow: hidden;
-  color: #fff;
+  gap: 0.8rem;
+  padding: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(6, 20, 16, 0.72);
 }
+.watchGrid .watchImageContainer { height: 190px; }
+.watchGrid .watchName { white-space: normal; }
+.watchGrid .watchBrand { display: block; font-size: 0.86rem; }
+.watchGrid .watchPrice { font-family: var(--serif); font-size: 1.3rem; font-variant-numeric: lining-nums; }
+.watchGrid .watchActions { margin-top: auto; }
+.marketPaging { display: flex; gap: 0.75rem; margin-top: 1.75rem; }
 
-.marketView .marketWatchGrid .watchGrid .watchPriceRow {
-  display: flex;
-  gap: 0.4rem;
-  align-items: center;
-  flex-wrap: wrap;
-}
+/* ----- watch details ----- */
+.watchDetails { max-width: 680px; margin: 2rem auto; padding: 1.5rem; display: flex; flex-direction: column; align-items: center; gap: 1.1rem; border: 1px solid var(--line); border-radius: 16px; background: rgba(6, 20, 16, 0.72); }
+.watchDetails .ghostButton { align-self: flex-start; }
+.watchDetails h2 { margin: 0; font-size: 2rem; text-align: center; }
+.watchDetailImage { width: 100%; height: 320px; object-fit: contain; border-radius: 12px; background: linear-gradient(160deg, #fffdf7, #e6dfcf); }
+.watchDetailInfo { width: 100%; }
+.watchDetailInfo div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.65rem 0.2rem; border-bottom: 1px solid var(--line); }
+.watchDetailInfo strong { color: var(--muted); font-weight: 500; }
+.watchDetailActions { width: 100%; }
+.watchDetailActions .primaryButton { width: 100%; }
 
-.marketView .marketWatchGrid .watchGrid .watchName {
-  font-size: 1.05rem;
-  font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+/* ----- login and register ----- */
+.authPage { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: radial-gradient(circle at 50% 35%, #1a6a51 0%, var(--felt) 38%, var(--felt-dark) 100%); }
+.authCard { position: relative; width: 100%; max-width: 430px; padding: 2.25rem 2rem; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); }
+.authTitle { margin: 0 0 0.5rem; font-size: 1.85rem; line-height: 1.2; }
+.authTitle span { color: var(--gold); }
+.authTagline { margin: 0 0 1.5rem; color: var(--muted); line-height: 1.5; }
+.authNotice { margin: 0 0 1.25rem; padding: 0.8rem 1rem; border-radius: 10px; background: rgba(226, 189, 100, 0.12); color: var(--gold-light); font-size: 0.9rem; line-height: 1.5; }
+.authField { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 0.9rem; }
+.authLabel { font-size: 0.88rem; color: var(--muted); }
+.authInput { padding: 0.7rem 0.85rem; border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, 0.05); color: var(--text); }
+.authInput::placeholder { color: rgba(244, 239, 226, 0.35); }
+.authInput:disabled { opacity: 0.5; }
+.authError { margin-bottom: 0.9rem; padding: 0.7rem 0.85rem; border-radius: 10px; background: rgba(255, 125, 115, 0.14); color: #ffb3ac; font-size: 0.9rem; }
+.authButtons { display: flex; gap: 0.7rem; }
+.authButtons .authButton { flex: 1; }
+.authPrimary:enabled { border-color: var(--gold); color: var(--gold-light); }
+.authDivider { height: 1px; margin: 1.4rem 0; background: var(--line); }
+.authGuest { width: 100%; }
+.authGuest small { display: block; margin-top: 0.1rem; font-weight: 500; opacity: 0.75; }
+.authBack { margin: 0 0 1.25rem; padding: 0; border: none; background: none; color: var(--gold); cursor: pointer; }
+.authBack:disabled { opacity: 0.45; cursor: not-allowed; }
+.authLoading { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; border-radius: 18px; background: rgba(10, 21, 18, 0.85); }
 
-.marketView .marketWatchGrid .watchGrid .watchPrice {
-  font-size: 0.95rem;
-  color: #e4e4e4;
-}
-
-.marketView .marketWatchGrid .watchGrid .watchActions {
-  display: flex;
-  gap: 0.5rem;
-  flex: 0 0 auto;
-  align-items: center;
-  position: static;
-  margin-top: auto;
-  justify-content: flex-end;
-}
-
+/* ----- small screens: player on top, then the game, then the watches ----- */
 @media (max-width: 900px) {
-  .avatarPanel { display: none; }
-  .sidebarPanel { display: none; }
-  .app-main { margin: 0;}
-}
-
-/* Watch details: styled like market cards but larger */
-.watchDetails {
-  width: 100%;
-  max-width: 900px;
-  margin: 1.25rem auto;
-  padding: 1.25rem;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  align-items: center;
-  background: linear-gradient(180deg, rgba(129,177,255,0.14), rgba(89,144,220,0.10));
-  border-radius: 12px;
-  box-shadow: 0 12px 36px rgba(40,100,160,0.16);
-  border: 1px solid rgba(98,203,255,0.12);
-}
-
-.watchDetails h2 {
-  margin: 0;
-  font-size: 2rem;
-  font-weight: 800;
-  color: #ffffff;
-  text-align: center;
-}
-
-.watchDetails .watchDetailImage {
-  width: 100%;
-  max-width: 760px;
-  height: 350px;
-  object-fit: cover;
-  border-radius: 10px;
-  background: #fff;
-}
-
-.watchDetails .watchDetailInfo {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  color: #f0f6ff;
-  font-size: 1.05rem;
-  padding-left: 7rem;
-}
-
-.watchDetails .watchDetailInfo div { display:flex; gap:0.5rem; align-items:center; }
-
-.watchDetails .watchDetailActions {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-}
-
-.watchDetails .watchDetailActions button {
-  padding: 0.55rem 0.9rem;
-  font-size: 0.95rem;
-  font-weight: 700;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-  background: linear-gradient(180deg,#5e98d2,#2c8fe6);
-  color: white;
-  box-shadow: 0 0 12px 6px rgba(162, 186, 207, 0.189);
-  border-style: groove;
-}
-
-@media (max-width: 760px) {
-  .watchDetails { padding: 0.75rem; }
-  .watchDetails .watchDetailImage { height: 240px; }
-  .watchDetails h2 { font-size: 1.35rem; }
+  .app { display: flex; flex-direction: column; height: auto; min-height: 100vh; }
+  .app-main { order: 2; overflow: visible; }
+  .sidebarPanel { order: 3; border: none; border-top: 1px solid var(--line); }
+  .avatarPanel { order: 1; border: none; border-bottom: 1px solid var(--line); }
+  .sidebar { height: auto; }
+  .avatarView { padding: 1.25rem; }
+  .avatarImageWrapper { width: 110px; }
+  .avatarNextGoal { margin-top: 1rem; }
+  .avatarSignOut { margin-top: 1rem; }
+  .marketView { padding: 1.5rem 1rem; }
+  .watchGrid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); }
 }

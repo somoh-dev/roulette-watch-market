@@ -1,4 +1,7 @@
-export const BRAND_TO_ID = {
+import { DEMO_MARKET } from "./demoMode.js";
+import { DEMO_BRAND_TO_ID } from "./demoWatches.js";
+
+const API_BRAND_TO_ID = {
     "A. Lange & Söhne": 1,
     "Alexandre Meerson": 2,
     "Amida": 3,
@@ -167,7 +170,7 @@ export const BRAND_TO_ID = {
     "Zenith": 166
   };
 
-  export const brands =[
+  const API_BRANDS =[
     "A. Lange & Söhne",
     "Alexandre Meerson",
     "Amida",
@@ -334,4 +337,7 @@ export const BRAND_TO_ID = {
     "Wyler Geneve",
     "Zeitwinkel",
     "Zenith"];
-  
+
+// the market lists the invented brands in demo mode
+export const BRAND_TO_ID = DEMO_MARKET ? DEMO_BRAND_TO_ID : API_BRAND_TO_ID;
+export const brands = DEMO_MARKET ? Object.keys(DEMO_BRAND_TO_ID) : API_BRANDS;

@@ -37,6 +37,7 @@ export const WatchGridPresenter = observer(function WatchGridPresenter(props) {
   return (
     <WatchGridView
       watches={presenter.watches}
+      balance={props.balance}
       onSelectWatch={presenter.onSelectWatch.bind(presenter)}
       onBuyWatch={presenter.onBuyWatch.bind(presenter)}
       promise={props.promise}

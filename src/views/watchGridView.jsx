@@ -22,6 +22,7 @@ export function WatchGridView(props) {
       <WatchCardPresenter
         key={watch.ownedId ?? watch.id}
         watch={watch}
+        balance={props.balance}
         onSelectWatch={props.onSelectWatch}
         onBuyWatch={props.onBuyWatch}
       />

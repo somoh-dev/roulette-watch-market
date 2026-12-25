@@ -14,7 +14,6 @@ export const AvatarView = observer(function AvatarView(props) {
     const hasOwned = presenter.ownsAny;
     const gameState = presenter.gameState;
     const label = presenter.userLabel || "guest";
-    const fontSizeRem = presenter.userLabelFontSize;
     const bal = presenter.avatarBalance;
 
     return (
@@ -27,18 +26,13 @@ export const AvatarView = observer(function AvatarView(props) {
                 />
             </div>
 
-            <div
-                className="avatarUserLabel"
-                aria-label="user-email"
-                style={{ fontSize: `${fontSizeRem}rem`, whiteSpace: "normal", wordBreak: "break-word", textAlign: "center", lineHeight: 1.2 }}
-            >
+            <div className="avatarLevel">{presenter.levelName}</div>
+
+            <div className="avatarUserLabel" aria-label="user-email">
                 {label}
             </div>
 
-            <div
-                className={`balanceAmount ${props.animClass}`}
-                style={{ marginTop: "0.5rem", fontSize: "clamp(1.5rem, 2vw, 2.5rem)" }}
-            >
+            <div className={`balanceAmount ${props.animClass}`}>
                 {formattedBalance} €
                 <span
                     className="balanceTriangle"
@@ -65,15 +59,17 @@ export const AvatarView = observer(function AvatarView(props) {
             </div>
 
             {nextGoalAmount !== null && !(bal === 0 && !hasOwned) && gameState !== "won" && (
-                nextGoalAmount > 0 ? (
-                    <div className="avatarNextGoal">
-                        Next Goal: {presenter.formatMoney(nextGoalAmount)} €
+                <div className="avatarNextGoal">
+                    <div className="goalText">
+                        <span>Next goal</span>
+                        <strong>
+                            {nextGoalAmount > 0 ? `${presenter.formatMoney(nextGoalAmount)} € to go` : "Max level"}
+                        </strong>
                     </div>
-                ) : (
-                    <div className="avatarNextGoal">
-                        Next Goal: Max level
+                    <div className="goalBar">
+                        <div className="goalBarFill" style={{ width: `${presenter.goalProgress}%` }} />
                     </div>
-                )
+                </div>
             )}
 
             <button
@@ -85,10 +81,10 @@ export const AvatarView = observer(function AvatarView(props) {
             {(gameState === "lost" || gameState === "won") && (
                 <div className="result-overlay">
                     <div className="result-text" role="dialog" aria-live="assertive">
-                        <div style={{ marginBottom: "1rem", fontSize: "1.1rem" }}>
+                        <div className="gameOverText">
                             {gameState === "lost" ? "Game Over, you went broke." : "Congratulations! You have gambled your way to freedom."}
                         </div>
-                        <button onClick={presenter.onPlayAgain.bind(presenter)} style={{ padding: "0.6rem 0.9rem", fontWeight: 700 }}>Play again</button>
+                        <button className="primaryButton" onClick={presenter.onPlayAgain.bind(presenter)}>Play again</button>
                     </div>
                 </div>
             )}
