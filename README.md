@@ -21,7 +21,7 @@ The screenshots show the app in demo mode. The interface was redesigned after th
 Requires Node.js 20.19+ or 22.12+.
 
 ```bash
-git clone https://github.com/sdi-token/roulette-watch-market.git
+git clone https://github.com/somoh-dev/roulette-watch-market.git
 cd roulette-watch-market
 npm install
 npm run dev         # local dev server, open the address it prints
