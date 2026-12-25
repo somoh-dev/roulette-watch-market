@@ -81,6 +81,14 @@ This was a school project. I was mainly responsible for:
 - **Login and registration:** the user flow and the routing between signed-in and signed-out states
 - **Code cleanup and bug fixes:** removed unused components and code, and fixed bugs in routing, selling watches, sign-out and API configuration
 
+## After the school project
+
+I later continued with the project and added:
+
+- **Demo mode:** the app runs without any keys, with invented watches in the same format as the API
+- **Redesign:** new theme, wheel and avatars, a progress bar towards the next goal and better support for small screens
+- **Small fixes:** clearer handling of purchases, ongoing sales and loading errors
+
 ## Known limitations
 
 The RapidAPI key is read from the environment but sent directly from the browser. In production, the RapidAPI calls would go through a backend so the key is never exposed to the browser.
