@@ -37,7 +37,7 @@ disposePersistence = connectToPersistence(reactiveModel, reaction, user.uid)
 
 ## My contribution
 
-This was a group project with four developers. I was mainly responsible for:
+This was a school project. I was mainly responsible for:
 
 - **Architecture:** made sure the codebase followed Model–View–Presenter, separated presenter logic from views and kept the routing consistent
 - **Firebase integration:** project configuration, email/password authentication and per-user persistence in Firestore
