@@ -4,7 +4,7 @@ A single-page roulette application where users can spin the wheel for virtual mo
 
 ![The roulette wheel with owned watches to the left and the player to the right](docs/screenshots/wheel.png)
 
-> **Note:** The live demo is no longer online, but the app runs locally in demo mode without any keys, see Setup.
+> **Note:** The live demo is no longer online, but you can run the app on your own computer in demo mode, without any API keys. See [Setup](#setup).
 
 ## Screenshots
 
@@ -29,14 +29,16 @@ npm run dev         # local dev server, open the address it prints
 
 `npm run build` creates a production build.
 
-### Demo mode (no keys)
+The app uses two external services: Firebase for accounts and saved progress, and a watch database for real watches. Each needs an API key, a personal code that gives the app access to the service. No API keys are included in this repository, but you can play without them.
 
-Without keys the app starts in demo mode. Click **Play as guest** to play the whole game:
+### Demo mode (no API keys needed)
+
+Without API keys the app starts in demo mode. Click **Play as guest** to play the whole game:
 
 - **Accounts** are turned off, so progress is not saved.
 - **The market** shows twelve invented watches from three invented brands (`src/demoWatches.js`). Choose a brand and press **Search**.
 
-### With your own keys
+### With your own API keys (optional)
 
 ```bash
 cp .env.example .env.local   # then fill in your own values and restart the dev server
@@ -85,7 +87,7 @@ This was a school project. I was mainly responsible for:
 
 I later continued with the project and added:
 
-- **Demo mode:** the app runs without any keys, with invented watches in the same format as the API
+- **Demo mode:** the app runs without any API keys, with invented watches in the same format as the API
 - **Redesign:** new theme, wheel and avatars, a progress bar towards the next goal and better support for small screens
 - **Small fixes:** clearer handling of purchases, ongoing sales and loading errors
 
